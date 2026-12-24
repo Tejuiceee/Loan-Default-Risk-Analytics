@@ -1,24 +1,28 @@
 # Loan Default Risk Analytics
 
-This project explores Lending Club loan data to understand repayment patterns and factors associated with charged-off loans.
+## About the Project :
 
-**Tools:** Python (Pandas), SQL and Power BI.
+This project focuses on analysing Lending Club loan data to understand borrower profiles, loan characteristics and repayment patterns. The goal is to explore factors associated with loan defaults and identify useful insights through data analysis and visualization.
 
-## Dataset
+## Tools :
 
-Lending Club accepted loans, 2007–2018 Q4 (about 2.26 million rows and 151 columns). The original CSV is not included in this repository because of its size.
+- **Python:** Data cleaning, exploration and analysis
+- **Pandas:** Data manipulation and data quality checks
+- **SQL:** Database management and querying
+- **Power BI:** Data visualization and dashboard creation
 
-## Progress
+## Dataset :
 
-So far, I have:
-- Selected 10 columns for the initial analysis.
-- Checked loan IDs and excluded 33 summary rows from the working copy.
-- Checked missing values, categories, numeric ranges and issue dates.
+The project uses the Lending Club Accepted Loans dataset (2007–2018 Q4), containing approximately **2.26 million records and 151 columns**.
 
-The Python scripts are in `python/`; notes and data quality findings are in `documentation/`.
+For the initial analysis, 10 relevant columns were selected. The original dataset is not included in this repository because of its large file size.
 
-## Run locally
+## Project Progress :
 
-Install Pandas with `pip install pandas`, download the dataset, update the file path (`RAW_FILE`) in the relevant scripts, and run them in VS Code.
+The initial data understanding and quality-checking stage has been completed using Python.
 
-**Next:** SQL analysis, followed by Power BI dashboards.
+- Inspected the dataset structure and selected relevant columns.
+- Checked loan IDs for missing and duplicate values.
+- Identified and excluded 33 summary rows from the working dataset.
+- Analysed missing values and categorical variables.
+- Checked numeric ranges and date validity.
