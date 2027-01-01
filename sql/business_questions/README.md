@@ -8,5 +8,6 @@ This folder contains SQL queries used for primary business questions and support
 | Q02 | Supporting analysis | How are loans distributed across annual income groups? | [Q02_income_band_distribution.sql](Q02_income_band_distribution.sql) |
 | Q03 | Business question | Do lower-income borrowers default more often? | [Q03_default_rate_by_income.sql](Q03_default_rate_by_income.sql) |
 | Q04 | Business question | Do 60-month loans have a higher observed default rate than 36-month loans? | [Q04_default_rate_by_term.sql](Q04_default_rate_by_term.sql) |
+| Q05 | Business question | Do loans with higher interest rates have higher observed default rates? | [Q05_default_rate_by_interest_rate.sql](Q05_default_rate_by_interest_rate.sql) |
 
 New queries will be added in sequence. Supporting analyses provide context for the related business questions; they are not presented as standalone business findings.
