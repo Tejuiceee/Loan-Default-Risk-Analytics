@@ -176,3 +176,60 @@ In this dataset, higher interest-rate bands are associated with higher observed 
 Interest rate may overlap with loan term, and borrower characteristics such as income and employment may also differ across interest-rate bands. Q04 showed a substantial difference in observed default rates by loan term, along with different resolution shares for 36- and 60-month loans.
 
 A useful follow-up is to compare interest-rate bands separately within each loan term. This can help assess whether the interest-rate pattern is also present within 36-month and 60-month loans. The analysis still describes associations, not causal effects.
+
+
+## Q06. Does the income pattern from Q03 still appear within each loan term?
+
+**SQL query:** [Q06_income_and_term_segments.sql](../sql/business_questions/Q06_income_and_term_segments.sql)
+
+### Method
+
+This analysis combines the six positive annual-income bands used in Q03 with the two loan terms (36 and 60 months) examined in Q04. This produces 12 income-and-term segments.
+
+Loans with missing or zero annual income are excluded using `WHERE annual_inc > 0`. For each segment, the query counts all loans, counts resolved loans, counts defaults, and calculates:
+
+`Observed default rate = defaults / resolved loans × 100`
+
+Only resolved loans contribute to the default-rate denominator because `COUNT(default_flag)` ignores `NULL` values. Results are ordered by income band and then loan term so the two terms can be compared within each income group.
+
+### Results
+
+| Annual income band (USD) | Loan term | Total loans | Resolved loans | Defaults | Observed default rate |
+|---|---|---:|---:|---:|---:|
+| Under $30k | 36 months | 119,326 | 73,550 | 17,068 | 23.21% |
+| Under $30k | 60 months | 14,818 | 5,008 | 2,103 | 41.99% |
+| $30k–$50k | 36 months | 390,822 | 253,140 | 47,929 | 18.93% |
+| $30k–$50k | 60 months | 111,669 | 56,380 | 22,472 | 39.86% |
+| $50k–$75k | 36 months | 486,836 | 314,143 | 49,884 | 15.88% |
+| $50k–$75k | 60 months | 209,739 | 109,832 | 37,823 | 34.44% |
+| $75k–$100k | 36 months | 286,039 | 183,362 | 25,308 | 13.80% |
+| $75k–$100k | 60 months | 145,618 | 74,902 | 22,505 | 30.05% |
+| $100k–$150k | 36 months | 219,021 | 136,590 | 16,462 | 12.05% |
+| $100k–$150k | 60 months | 117,025 | 56,445 | 15,125 | 26.80% |
+| $150k+ | 36 months | 106,731 | 62,196 | 7,240 | 11.64% |
+| $150k+ | 60 months | 51,353 | 22,186 | 5,373 | 24.22% |
+| **Total** | | **2,258,997** | **1,347,734** | **269,292** | |
+
+### Validation
+
+The 12 segments reconcile to **2,258,997 total loans**, **1,347,734 resolved loans**, and **269,292 defaults**. The resolved-loan and default totals match Q03 after excluding the 365 resolved loans with missing or zero annual income. The total loan count also matches the positive-income total from Q02.
+
+### Findings
+
+- The observed default rate decreases in every successive income band within both loan terms.
+- For 36-month loans, the rate decreases from **23.21%** in the under-$30k group to **11.64%** in the $150k+ group, a difference of **11.57 percentage points**.
+- For 60-month loans, the rate decreases from **41.99%** to **24.22%**, a difference of **17.77 percentage points**.
+- Within every income band, the 60-month group has a higher observed default rate than the 36-month group.
+- The difference between the 60-month and 36-month rates ranges from **12.58 to 20.93 percentage points** across the six income bands.
+
+### Business interpretation
+
+The decreasing income-related pattern observed in Q03 remains present when loans are compared separately within each term. This indicates that the Q03 pattern is not explained solely by the mix of 36- and 60-month loans.
+
+The higher observed default rates for 60-month loans also remain visible within every income band. Income and term therefore provide useful dimensions for historical risk segmentation in this dataset.
+
+### Limitations and next analysis
+
+These are observed default rates among resolved loan records, not predicted default probabilities for new applicants. The analysis does not control for interest rate, employment length, loan purpose, loan amount, issue year, or other borrower characteristics. It does not establish that income or term causes default.
+
+Resolution shares can differ across the segments, and unresolved loans are excluded from the rate calculations. The results should therefore be interpreted with the same maturity and selection-bias caution raised in Q04. A later analysis by issue year can help examine the effect of loan age and resolution patterns.
