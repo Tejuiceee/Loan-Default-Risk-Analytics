@@ -1,10 +1,10 @@
 # SQL Scripts
 
-This folder contains the SQL queries used to create the project database, import the Lending Club working dataset, validate the data and prepare it for analysis.
+This folder contains the SQL queries used to create the project database, import the Lending Club working dataset, validate the data and answer business questions.
 
-## Scripts
+## Database setup and validation
 
-The scripts are numbered in the order of the project workflow:
+The setup scripts are numbered in the order of the database workflow:
 
 1. `01_create_database.sql` — create and select the `loan_risk` database.
 2. `02_create_loans_table.sql` — create the `loans` table. The `loan_status` column is `VARCHAR(60)` to hold the longest source label.
@@ -16,6 +16,10 @@ The scripts are numbered in the order of the project workflow:
 8. `08_loan_status_counts.sql` — inspect the loan-status distribution.
 9. `09_fix_loan_status_truncation.sql` — document the one-time repair made to 761 statuses in the original imported table.
 10. `10_create_loans_classified_view.sql` — create the view that labels resolved loans as default or non-default and leaves unresolved loans as NULL.
+
+## Business questions
+
+Queries for business analysis are stored separately in [`business_questions/`](business_questions/). Each query is named by question number and topic. The corresponding results and interpretation are recorded in [`documentation/business_analysis.md`](../documentation/business_analysis.md).
 
 ## Import notes
 
