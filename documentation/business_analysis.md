@@ -93,3 +93,40 @@ In this dataset, lower reported annual income is associated with a higher observ
 This is an association, not proof that lower income causes default. Loan term, interest rate, loan purpose, and other borrower characteristics may vary across income bands and could explain some of the observed pattern. Further analysis would be needed to assess whether the income relationship remains after accounting for those factors.
 
 The analysis uses only resolved loans. Current, late, and grace-period loans are excluded because their final outcomes are not yet known. The results describe loan records, not unique borrowers; a borrower may have more than one loan. Missing- and zero-income records are excluded from this income comparison.
+
+## Q04. Do 60-month loans have a higher observed default rate than 36-month loans?
+
+**SQL query:** [Q04_default_rate_by_term.sql](../sql/business_questions/Q04_default_rate_by_term.sql)
+
+### Method
+
+The query groups loans by repayment term (`36 months` or `60 months`). It counts all loans with `COUNT(*)`, counts loans with resolved outcomes using `COUNT(default_flag)`, counts defaults using `SUM(default_flag)`, and calculates the observed default rate:
+
+`Observed default rate = defaults / resolved loans × 100`
+
+Unresolved loans are excluded from the rate denominator because `COUNT(default_flag)` does not count `NULL` values.
+
+### Results
+
+| Loan term | Total loans | Resolved loans | Defaults | Observed default rate |
+|---|---:|---:|---:|---:|
+| 36 months | 1,609,754 | 1,023,206 | 163,926 | 16.02% |
+| 60 months | 650,914 | 324,893 | 105,434 | 32.45% |
+| **Total** | **2,260,668** | **1,348,099** | **269,360** | **19.98%** |
+
+### Findings
+
+- 60-month loans have a higher observed default rate (**32.45%**) than 36-month loans (**16.02%**), a difference of **16.43 percentage points**.
+- The 60-month rate is approximately twice the 36-month rate.
+- The share of loans with resolved outcomes is about **63.6%** for 36-month loans (1,023,206 of 1,609,754) and **49.9%**** for 60-month loans (324,893 of 650,914).
+- The 60-month group therefore has a lower resolution share, meaning a larger proportion of its loans remain unresolved and are excluded from the default-rate denominator.
+
+### Business interpretation
+
+In this dataset, 60-month loans are associated with a substantially higher observed default rate. Loan term may be a useful factor for further credit-risk investigation, but this comparison alone does not show that choosing a longer term causes default.
+
+### Limitations and next analysis
+
+The groups may differ in income, employment, interest rate, loan amount, purpose, and issue year. In addition, many 60-month loans may be newer and still have a `Current` status. Since only resolved loans are included in the rate calculation, different resolution shares can affect the comparison.
+
+The next useful check is to compare 36- and 60-month loans within the same issue years. This can help investigate whether the term difference is partly explained by the mix of older and newer loans. It will not, by itself, establish causation.
