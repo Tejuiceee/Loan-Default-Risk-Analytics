@@ -130,3 +130,49 @@ In this dataset, 60-month loans are associated with a substantially higher obser
 The groups may differ in income, employment, interest rate, loan amount, purpose, and issue year. In addition, many 60-month loans may be newer and still have a `Current` status. Since only resolved loans are included in the rate calculation, different resolution shares can affect the comparison.
 
 The next useful check is to compare 36- and 60-month loans within the same issue years. This can help investigate whether the term difference is partly explained by the mix of older and newer loans. It will not, by itself, establish causation.
+
+
+## Q05. Do loans with higher interest rates have higher observed default rates?
+
+**SQL query:** [Q05_default_rate_by_interest_rate.sql](../sql/business_questions/Q05_default_rate_by_interest_rate.sql)
+
+### Method
+
+The query uses `CASE WHEN` to group interest rates into seven bands. It then uses `GROUP BY rate_band` to calculate the number of total loans, resolved loans, defaults, and the observed default rate for each band.
+
+`Observed default rate = defaults / resolved loans × 100`
+
+Only resolved loans contribute to the denominator because `COUNT(default_flag)` ignores `NULL` values.
+
+### Results
+
+| Interest-rate band | Total loans (shown in output) | Resolved loans | Defaults | Observed default rate |
+|---|---:|---:|---:|---:|
+| Under 8% | 382,015 | 208,282 | 12,135 | 5.83% |
+| 8%–11% | 457,345 | 264,867 | 32,061 | 12.10% |
+| 11%–14% | 587,015 | 365,710 | 68,860 | 18.83% |
+| 14%–17% | 409,356 | 244,837 | 61,372 | 25.07% |
+| 17%–20% | 238,866 | 154,189 | 50,136 | 32.52% |
+| 20%–25% | 136,909 | 83,879 | 32,205 | 38.39% |
+| 25%+ | 49,072 | 26,335 | 12,591 | 47.81% |
+
+### Findings
+
+- The observed default rate increases at every successive interest-rate band, from **5.83%** below 8% to **47.81%** at 25% or above.
+- The difference between the lowest and highest bands is **41.98 percentage points**. The highest rate is approximately 8.2 times the lowest rate.
+- The 25%+ band has 26,335 resolved loans, so its result is not based on a tiny resolved sample.
+- Across all bands, the displayed resolved-loan counts sum to **1,348,099**, and defaults sum to **269,360**, matching the dataset-wide resolved and default totals.
+
+### Data check to revisit
+
+The displayed `total_loans` counts across the seven bands sum to **2,260,578**, which is **90 fewer** than the known dataset total of 2,260,668. The band-level `total_loans` figures should be rechecked in MySQL Workbench before they are used as reconciled totals. The resolved-loan and default counts do reconcile, so the default-rate calculations shown above are based on matching denominators and numerators.
+
+### Business interpretation
+
+In this dataset, higher interest-rate bands are associated with higher observed default rates. One possible explanation is that the lender's risk-based pricing already assigned higher rates to borrowers it considered riskier. Interest rate should therefore be interpreted as an indicator associated with assessed risk, not as proof that a higher rate causes default.
+
+### Limitations and next analysis
+
+Interest rate may overlap with loan term, and borrower characteristics such as income and employment may also differ across interest-rate bands. Q04 showed a substantial difference in observed default rates by loan term, along with different resolution shares for 36- and 60-month loans.
+
+A useful follow-up is to compare interest-rate bands separately within each loan term. This can help assess whether the interest-rate pattern is also present within 36-month and 60-month loans. The analysis still describes associations, not causal effects.
