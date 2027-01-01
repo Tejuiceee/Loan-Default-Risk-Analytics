@@ -6,5 +6,6 @@ This folder contains SQL queries used for primary business questions and support
 |---|---|---|---|
 | Q01 | Business question | Which loan purposes have higher observed default rates? | [Q01_default_rate_by_purpose.sql](Q01_default_rate_by_purpose.sql) |
 | Q02 | Supporting analysis | How are loans distributed across annual income groups? | [Q02_income_band_distribution.sql](Q02_income_band_distribution.sql) |
+| Q03 | Business question | Do lower-income borrowers default more often? | [Q03_default_rate_by_income.sql](Q03_default_rate_by_income.sql) |
 
 New queries will be added in sequence. Supporting analyses provide context for the related business questions; they are not presented as standalone business findings.
