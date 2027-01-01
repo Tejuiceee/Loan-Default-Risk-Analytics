@@ -19,7 +19,11 @@ The setup scripts are numbered in the order of the database workflow:
 
 ## Business questions
 
-Queries for business analysis are stored separately in [`business_questions/`](business_questions/). Each query is named by question number and topic. The corresponding results and interpretation are recorded in [`documentation/business_analysis.md`](../documentation/business_analysis.md).
+Queries for business analysis are stored separately in [`business_questions/`](business_questions/). Each query is named by question number and topic.
+
+- [`Q01_default_rate_by_purpose.sql`](business_questions/Q01_default_rate_by_purpose.sql) — Which loan purposes have higher observed default rates?
+
+The corresponding results and interpretation are recorded in [`documentation/business_analysis.md`](../documentation/business_analysis.md).
 
 ## Import notes
 
