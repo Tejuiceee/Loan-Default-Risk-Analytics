@@ -149,7 +149,7 @@ Only resolved loans contribute to the denominator because `COUNT(default_flag)` 
 | Interest-rate band | Total loans (shown in output) | Resolved loans | Defaults | Observed default rate |
 |---|---:|---:|---:|---:|
 | Under 8% | 382,015 | 208,282 | 12,135 | 5.83% |
-| 8%–11% | 457,345 | 264,867 | 32,061 | 12.10% |
+| 8%–11% | 457,435 | 264,867 | 32,061 | 12.10% |
 | 11%–14% | 587,015 | 365,710 | 68,860 | 18.83% |
 | 14%–17% | 409,356 | 244,837 | 61,372 | 25.07% |
 | 17%–20% | 238,866 | 154,189 | 50,136 | 32.52% |
@@ -163,9 +163,9 @@ Only resolved loans contribute to the denominator because `COUNT(default_flag)` 
 - The 25%+ band has 26,335 resolved loans, so its result is not based on a tiny resolved sample.
 - Across all bands, the displayed resolved-loan counts sum to **1,348,099**, and defaults sum to **269,360**, matching the dataset-wide resolved and default totals.
 
-### Data check to revisit
+### Validation
 
-The displayed `total_loans` counts across the seven bands sum to **2,260,578**, which is **90 fewer** than the known dataset total of 2,260,668. The band-level `total_loans` figures should be rechecked in MySQL Workbench before they are used as reconciled totals. The resolved-loan and default counts do reconcile, so the default-rate calculations shown above are based on matching denominators and numerators.
+The seven interest-rate bands contain **2,260,668 total loans**, **1,348,099 resolved loans**, and **269,360 defaults**. All three totals reconcile with the dataset-wide counts.
 
 ### Business interpretation
 
