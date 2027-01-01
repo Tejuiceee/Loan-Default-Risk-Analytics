@@ -118,7 +118,7 @@ Unresolved loans are excluded from the rate denominator because `COUNT(default_f
 
 - 60-month loans have a higher observed default rate (**32.45%**) than 36-month loans (**16.02%**), a difference of **16.43 percentage points**.
 - The 60-month rate is approximately twice the 36-month rate.
-- The share of loans with resolved outcomes is about **63.6%** for 36-month loans (1,023,206 of 1,609,754) and **49.9%**** for 60-month loans (324,893 of 650,914).
+- The share of loans with resolved outcomes is about **63.6%** for 36-month loans (1,023,206 of 1,609,754) and **49.9%** for 60-month loans (324,893 of 650,914).
 - The 60-month group therefore has a lower resolution share, meaning a larger proportion of its loans remain unresolved and are excluded from the default-rate denominator.
 
 ### Business interpretation
