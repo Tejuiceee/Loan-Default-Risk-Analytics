@@ -1,10 +1,11 @@
 -- Phase 3, Step 2: Create the empty loans table.
+-- loan_status is VARCHAR(60) because the longest source label is 51 characters.
 
 USE loan_risk;
 
 CREATE TABLE loans (
     id           BIGINT UNSIGNED NOT NULL,
-    loan_status  VARCHAR(50)     NOT NULL,
+    loan_status  VARCHAR(60)     NOT NULL,
     annual_inc   DECIMAL(12,2)   NULL,
     purpose      VARCHAR(50)     NOT NULL,
     emp_length   VARCHAR(20)     NULL,
