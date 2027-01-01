@@ -1,9 +1,10 @@
 # Business Questions
 
-Each file contains the SQL query used to investigate one business question. Results and interpretation are documented in `documentation/business_analysis.md`.
+This folder contains SQL queries used for primary business questions and supporting analysis. The type of each query is identified in its opening comments. Results and interpretation are documented in `documentation/business_analysis.md`.
 
-| ID | Business question | SQL file |
-|---|---|---|
-| Q01 | Which loan purposes have higher observed default rates? | [Q01_default_rate_by_purpose.sql](Q01_default_rate_by_purpose.sql) |
+| ID | Type | Question | SQL file |
+|---|---|---|---|
+| Q01 | Business question | Which loan purposes have higher observed default rates? | [Q01_default_rate_by_purpose.sql](Q01_default_rate_by_purpose.sql) |
+| Q02 | Supporting analysis | How are loans distributed across annual income groups? | [Q02_income_band_distribution.sql](Q02_income_band_distribution.sql) |
 
-New questions will be added in sequence as the analysis progresses.
+New queries will be added in sequence. Supporting analyses provide context for the related business questions; they are not presented as standalone business findings.
